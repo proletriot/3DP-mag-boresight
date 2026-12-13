@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magnetic laser bore sighter, CAD v2</title>
+  <meta name="description" content="CAD v2 of a 3D-printed PETG magnetic laser bore sighter: 72-click eccentric rings, a Cardan flexure, and a rechargeable LiPo keel. Renders, dimensions, BOM, print steps, and STL downloads.">
+  <meta name="theme-color" content="#172033">
+  <meta property="og:title" content="Magnetic laser bore sighter, CAD v2">
+  <meta property="og:description" content="Renders, dimensions, the eccentricity tradeoff, parts, print and assembly, calibration, and STL downloads for a PETG magnetic laser bore sighter.">
+  <meta property="og:image" content="https://proletriot.github.io/3DP-mag-boresight/cad/png/assembly.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <p class="kicker">CAD v2 · PETG · 72 clicks</p>
+      <h1>Magnetic laser bore sighter</h1>
+      <p class="lede">A printed bore sighter for other makers: two eccentric rings, a flexure-mounted laser, and a magnet on the muzzle. Version 2 uses smaller clicks and a rechargeable cell in a keel.</p>
+      <div class="actions">
+        <a class="btn primary" href="downloads/boresighter_cad_v2.zip" download>Download CAD zip</a>
+        <a class="btn ghost" href="#files">STL files</a>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="On this page">
+    <div class="wrap">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#renders">Renders</a></li>
+        <li><a href="#specs">Dimensions</a></li>
+        <li><a href="#tradeoff">Tradeoff</a></li>
+        <li><a href="#changes">Changes</a></li>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#print">Print</a></li>
+        <li><a href="#assembly">Assembly</a></li>
+        <li><a href="#calibration">Calibration</a></li>
+        <li><a href="#measure">Measure</a></li>
+        <li><a href="#files">Files</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section id="overview">
+      <h2>Overview</h2>
+      <p class="prose">Version 2 keeps the concept 3B mechanism: two nested eccentric rings, the press-fit laser carrier on a Cardan flexure, the 61.5 mm lever, and the 25×5 mm N52 magnet behind a PETG cone. The default ring eccentricity drops from 1.61 mm to 0.8 mm and the rings now have 72 detents, so each click is about half the size of v1’s and the rings are smaller. The three AAA cells are replaced by a 100 mAh LiPo, a USB-C charger, and a slide switch, all in a keel under the axis. Everything printed is PETG, with no screws or threads.</p>
+    </section>
+
+    <section id="renders">
+      <h2>Renders</h2>
+      <ul class="legend">
+        <li><i style="background:#3d7eb8"></i>Body</li>
+        <li><i style="background:#3aaa3a"></i>Ring A</li>
+        <li><i style="background:#7a5af0"></i>Ring B</li>
+        <li><i style="background:#e07030"></i>Carrier</li>
+        <li><i style="background:#d23a2a"></i>Laser</li>
+        <li><i style="background:#e2c15a"></i>Door</li>
+        <li><i style="background:#1a1a1a"></i>Dust plug</li>
+        <li><i style="background:#2f8f4e"></i>Charger board</li>
+      </ul>
+      <div class="gallery" style="margin-top:0.9rem">
+        <figure>
+          <img src="cad/png/assembly.png" width="1400" height="1000" alt="Assembled v2 bore sighter, rear end up, with green ring A, purple ring B, and a black USB-C dust plug">
+          <figcaption>Assembled, rear end up. Ring A (green) and ring B (purple) sit on the Ø35.5 mm socket. A slim waist runs down to the round magnet head, and the power keel runs along one side with the USB-C dust plug (black) at its rear.</figcaption>
+        </figure>
+      </div>
+      <div class="gallery pair" style="margin-top:0.9rem">
+        <figure>
+          <img src="cad/png/exploded.png" width="1400" height="1000" alt="Exploded view of ring B, ring A, the carrier and laser, the body, the door, the cell, the charger, the magnet, and the cap">
+          <figcaption>Exploded view: ring B, ring A, the carrier and laser, the body, the battery door (pale yellow), the LiPo (orange), the 4410 board (green), the magnet, and the cap.</figcaption>
+        </figure>
+        <figure>
+          <img src="cad/png/power_view.png" width="1400" height="1000" alt="Underside of the keel with the door lifted off, the cell, the charger board, the side switch, and the dust plug">
+          <figcaption>Underside of the keel: the cell bay, the door lifted off, the 4410 board in its tunnel, the switch slot on the side, and the dust plug pulled out at the rear.</figcaption>
+        </figure>
+      </div>
+      <div class="gallery" style="margin-top:0.9rem">
+        <figure>
+          <img src="cad/png/section.png" width="1400" height="1000" alt="Longitudinal section with the magnet end at the bottom and the power keel on the right">
+          <figcaption>Longitudinal section, magnet end at the bottom. The carrier and laser run up the center of the channel to the rings. The keel on the right holds the cell on the door, the lead stash above it, and the board tunnel at the rear.</figcaption>
+        </figure>
+        <figure>
+          <img src="cad/png/section_adj.png" width="924" height="520" alt="Close-up section of the adjustment end, with the carrier tail inside the nested eccentric rings">
+          <figcaption>Close-up of the adjustment end: the carrier tail inside the nested eccentric rings, with the board tunnel and USB-C opening at the right.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="specs">
+      <h2>Key dimensions</h2>
+      <dl class="specs">
+        <div>
+          <dt>Body</dt>
+          <dd>Ø40.35 mm magnet head, Ø35.5 mm ring socket (v1 was Ø43.7 throughout), Ø15.9 mm waist, and a 22.5 mm wide keel. 47.1 mm tall from the top of the head to the bottom of the keel.</dd>
+        </div>
+        <div>
+          <dt>Length</dt>
+          <dd>Body 68.3 mm, with the keel running to 72.7 mm under the ring A flange. 82.4 mm overall. The 61.5 mm lever sets the length.</dd>
+        </div>
+        <div>
+          <dt>Mass, estimate</dt>
+          <dd>About 67 g: about 41 g of PETG (53.3 cm³ solid at ~60% effective fill; v1 was 83.6 cm³), an 18.4 g magnet, a 3 g cell, about 2 g of board, and about 3 g of laser, switch, and wire. Center of gravity about 30 mm behind the muzzle face.</dd>
+        </div>
+        <div>
+          <dt>Eccentricity</dt>
+          <dd>e = 0.8 mm per ring (v1 was 1.61). Top-level parameter <code>ecc_set</code>.</dd>
+        </div>
+        <div>
+          <dt>Click size</dt>
+          <dd>Ring B: 1.14 mrad per click, about 1.02 in at 25 yd or 3.4 mm at 3 m.</dd>
+        </div>
+        <div>
+          <dt>Steer range</dt>
+          <dd>±1.49° (±26 mrad), about ±23.4 in at 25 yd.</dd>
+        </div>
+        <div>
+          <dt>Detents</dt>
+          <dd>72, at a 5° pitch. Top-level parameter. <code>coupon_detent</code> matches.</dd>
+        </div>
+        <div>
+          <dt>Rings</dt>
+          <dd>Ring A seat Ø28.4 mm, flange Ø36.4 mm. Ring B seat Ø18.3 mm, flange Ø25.3 mm. Notch depth 0.46 / 0.26 mm (v1 was 0.6 / 0.45).</dd>
+        </div>
+        <div>
+          <dt>Muzzle fit</dt>
+          <dd>12° cone fits Ø12.7–31.75 mm muzzles. 0.8 mm PETG skin over the magnet.</dd>
+        </div>
+        <div>
+          <dt>Power</dt>
+          <dd>1S LiPo (3.7–4.2 V) wired straight to the laser through the switch. No boost board.</dd>
+        </div>
+        <div>
+          <dt>Beds</dt>
+          <dd>Largest parts: body 40.4×47.1×76.6 mm and coupon_detent 82.3×37.0 mm. All parts fit the QIDI Q2 and the Ender 3 Pro.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="tradeoff">
+      <h2>Eccentricity vs detents</h2>
+      <p class="prose">All rows use the 61.5 mm lever and the model’s formulas: steer = ±atan(2e/L), and ring B click = e × (2π / detents) / L. The chosen v2 default is e = 0.8 mm with 72 detents.</p>
+      <p class="hint">25 yd = 22.86 m. Click size is the worst-case tangential step of ring B. On a narrow screen, swipe the table sideways for the click columns.</p>
+      <div class="table-wrap wide">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">e (mm)</th>
+              <th class="num">Detents</th>
+              <th class="num">Steer ±°</th>
+              <th class="num">Steer ± in @ 25 yd</th>
+              <th class="num">Click mrad</th>
+              <th class="num">Click in @ 25 yd</th>
+              <th class="num">Click mm @ 3 m</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">1.61</td><td class="num">72</td><td class="num">3.00</td><td class="num">47.1</td><td class="num">2.29</td><td class="num">2.06</td><td class="num">6.9</td>
+            </tr>
+            <tr>
+              <td class="num">1.61</td><td class="num">96</td><td class="num">3.00</td><td class="num">47.1</td><td class="num">1.71</td><td class="num">1.54</td><td class="num">5.1</td>
+            </tr>
+            <tr>
+              <td class="num">1.2</td><td class="num">72</td><td class="num">2.23</td><td class="num">35.1</td><td class="num">1.70</td><td class="num">1.53</td><td class="num">5.1</td>
+            </tr>
+            <tr>
+              <td class="num">1.2</td><td class="num">96</td><td class="num">2.23</td><td class="num">35.1</td><td class="num">1.28</td><td class="num">1.15</td><td class="num">3.8</td>
+            </tr>
+            <tr class="chosen">
+              <td class="num">0.8 <span class="badge">Chosen</span></td><td class="num">72</td><td class="num">1.49</td><td class="num">23.4</td><td class="num">1.14</td><td class="num">1.02</td><td class="num">3.4</td>
+            </tr>
+            <tr>
+              <td class="num">0.8</td><td class="num">96</td><td class="num">1.49</td><td class="num">23.4</td><td class="num">0.85</td><td class="num">0.77</td><td class="num">2.6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">A smaller e shrinks the rings and part of the body. Going from 1.61 to 0.8 mm takes ring A from Ø32.2 to Ø28.4 mm (flange 40.2 to 36.4), ring B from Ø20.3 to Ø18.3 mm, the ring socket from about Ø39.4 to Ø35.5 mm, and the waist from Ø18.6 to Ø15.9 mm, and makes the keel about 2 mm shallower. The head stays Ø40.35 mm because the cap cone for 31.75 mm muzzles sets it, and the length stays 82.4 mm because the lever sets it. At e = 0.8 with 96 detents, the ring B notches would be only about 0.16 mm deep, so that row needs a coupon test before anyone relies on it.</p>
+      <p class="prose">The same table is in <a href="cad/TRADEOFFS.md">TRADEOFFS.md</a>.</p>
+    </section>
+
+    <section id="changes">
+      <h2>What changed from v1</h2>
+      <div class="table-wrap changes">
+        <table>
+          <thead>
+            <tr><th>Area</th><th>v1</th><th>v2</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Adjustment</td>
+              <td>e = 1.61 mm, 48 detents: ±3°, click 3.4 mrad (3.1 in at 25 yd)</td>
+              <td>e = 0.8 mm, 72 detents: ±1.49°, click 1.14 mrad (1.02 in at 25 yd). Same direct-fit carrier and 61.5 mm lever.</td>
+            </tr>
+            <tr>
+              <td>Rings</td>
+              <td>A Ø32.2 / flange Ø40.2; B Ø20.3 / Ø27.3</td>
+              <td>A Ø28.4 / flange Ø36.4; B Ø18.3 / Ø25.3</td>
+            </tr>
+            <tr>
+              <td>Power</td>
+              <td>3×AAA (4.5 V) in an arc, with spring and flat contacts</td>
+              <td><a href="https://www.adafruit.com/product/1570">Adafruit 1570</a> 100 mAh LiPo with protection, charged by an <a href="https://www.adafruit.com/product/4410">Adafruit 4410</a> USB-C board at 100 mA</td>
+            </tr>
+            <tr>
+              <td>Body shape</td>
+              <td>Ø43.7 mm round tube</td>
+              <td>Free-form: Ø40.35 head, Ø35.5 socket, Ø15.9 waist, power keel underneath</td>
+            </tr>
+            <tr>
+              <td>Charging</td>
+              <td>None</td>
+              <td>USB-C port faces rearward at the back of the keel, below the ring flange, with a friction-fit printed dust plug</td>
+            </tr>
+            <tr>
+              <td>Switch</td>
+              <td>On top</td>
+              <td>On the side of the keel, actuator through a slot</td>
+            </tr>
+            <tr>
+              <td>Door</td>
+              <td>Curved door over the three cells</td>
+              <td>Flat bottom door: front tongue plus two rear snap arms that also stop the board from moving forward</td>
+            </tr>
+            <tr>
+              <td>Wiring</td>
+              <td>Cell jumpers and a groove</td>
+              <td>Board pads to the switch in the bay; laser leads drop through a wire hole near the pivot (the carrier slot now points down)</td>
+            </tr>
+            <tr>
+              <td>Mass</td>
+              <td>PETG 83.6 cm³ solid, plus AAAs</td>
+              <td>PETG 53.3 cm³ solid, no AAAs; about 67 g total</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="parts">
+      <h2>Parts list</h2>
+      <p class="prose">Prices are not listed. None were checked. The full table, including search terms, is in <a href="cad/BOM.md">BOM.md</a>.</p>
+      <div class="table-wrap changes">
+        <table>
+          <thead>
+            <tr><th>Part</th><th>Spec</th><th>Qty</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Magnet</td>
+              <td>N52 NdFeB disc, 25×5 mm, axially magnetized, nickel-coated</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Laser</td>
+              <td>WOWOONE 6 mm, 650 nm, 5 mW or lower. Bench-test at 3.7–4.2 V, or swap in a 6 mm 650 nm module rated 3–5 V at 5 mW or lower.</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>LiPo cell</td>
+              <td><a href="https://www.adafruit.com/product/1570">Adafruit 1570</a>: 3.7 V 100 mAh with protection, 31×11.5×3.8 mm, ~105 mm JST-PH lead, 3 g</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Charger</td>
+              <td><a href="https://www.adafruit.com/product/4410">Adafruit 4410</a> Micro-Lipo, USB-C, 24×19×7.2 mm. Leave the 500 mA jumper open.</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Slide switch</td>
+              <td>Mini SPDT latching slide, SS12D00G4 style, body ~8.6×3.6×3.5 mm, ~4 mm actuator</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Hookup wire</td>
+              <td>28–30 AWG stranded silicone, red and black, ~20 cm</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Optional</td>
+              <td>1.5 mm heat-shrink, Kapton tape for the board’s underside, dry PTFE lube for the ring bores</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">Printed in PETG: cap, body, carrier, ring_a, ring_b, door, and dust_plug, plus the coupon_detent (72 notches) and coupon_flexure test pieces. The AAA cells and contacts are no longer needed.</p>
+    </section>
+
+    <section id="print">
+      <h2>Print</h2>
+      <h3>Settings (PETG)</h3>
+      <ul class="plain">
+        <li>0.4 mm nozzle, 0.2 mm layers (0.16 mm for the rings), 3 perimeters (4 for the rings and carrier), 30–40% gyroid infill.</li>
+        <li>235–245 °C nozzle, 75–85 °C bed, 30–50% fan. No supports anywhere. Turn on detect thin walls.</li>
+        <li>Slow the outer walls of the rings to 25 mm/s. Ring B has a 0.8 mm notch pitch at 72 detents.</li>
+        <li>All parts fit the QIDI Q2 and the Ender 3 Pro (220×220 mm).</li>
+      </ul>
+      <h3>Orientation</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Part</th><th>Orientation</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>body</td>
+              <td>Rear face down, axis vertical (76.6 mm tall)</td>
+              <td>Keel rear wall and USB opening on the bed. The head flares out at 45°. Bridges: bay roof ~12.5 mm, switch pocket, and the wire hole.</td>
+            </tr>
+            <tr>
+              <td>cap</td>
+              <td>Flat back down</td>
+              <td>0.8 mm skin, 100% top and bottom</td>
+            </tr>
+            <tr>
+              <td>carrier</td>
+              <td>Base disc down</td>
+              <td>Print coupon_flexure first</td>
+            </tr>
+            <tr>
+              <td>ring_a, ring_b</td>
+              <td>Grip flange down</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>door</td>
+              <td>Outside face down</td>
+              <td>Latch arms up</td>
+            </tr>
+            <tr>
+              <td>dust_plug</td>
+              <td>Flange down</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">Longer notes are in <a href="cad/ASSEMBLY_AND_PRINT.md">ASSEMBLY_AND_PRINT.md</a>.</p>
+    </section>
+
+    <section id="assembly">
+      <h2>Assembly</h2>
+      <h3>Wiring</h3>
+      <p class="prose">1S LiPo, 3.7–4.2 V, no boost. Leave the 4410 500 mA jumper open so it charges at 100 mA. Leave a 15–20 mm slack loop in the laser leads at the carrier so the wires never pull on it. Coil the cell’s ~105 mm lead in the stash above the cell.</p>
+      <pre class="wire">LiPo 1570 --JST-PH--&gt; 4410 JST socket (front edge of board)
+4410 BAT+ pad --red--&gt; switch outer pin ; switch center pin --red--&gt; laser RED
+4410 GND pad --black--------------------------------------------&gt; laser BLACK</pre>
+      <ol class="steps">
+        <li>
+          <h3>Test first</h3>
+          <p>Bench-test the laser at 3.7–4.2 V, then print and try coupon_detent and coupon_flexure.</p>
+        </li>
+        <li>
+          <h3>Laser</h3>
+          <p>Feed the leads through the carrier’s rear bore and out its downward side slot, then press the laser in, lens out, until it bottoms.</p>
+        </li>
+        <li>
+          <h3>Board</h3>
+          <p>Solder wires to the 4410’s BAT+ and GND pads. Slide the board rearward through the door opening into the tunnel, USB-C first, until the jack meets the rear opening.</p>
+        </li>
+        <li>
+          <h3>Switch</h3>
+          <p>Push the switch into the side pocket from inside the bay, actuator out through the slot. Wire BAT+ to an outer pin and the center pin to the laser’s red lead.</p>
+        </li>
+        <li>
+          <h3>Carrier, magnet, cap</h3>
+          <p>Drop the carrier in from the front, key up, and pass its leads down the wire hole into the bay. Press in the magnet, which clamps the carrier base, then snap on the cap.</p>
+        </li>
+        <li>
+          <h3>Rings</h3>
+          <p>Line up the 0 marks and push in ring A, then ring B, until each one clicks.</p>
+        </li>
+        <li>
+          <h3>Cell and door</h3>
+          <p>Plug the JST-PH into the board, lay the cell flat on the door side, and coil its lead above it. Put the door’s tongue in the front slot and press the rear until both arms click. To take the cell out, pry the door at its rear edge, lift the cell out on its lead, and unplug it.</p>
+        </li>
+        <li>
+          <h3>Charge</h3>
+          <p>Charge with the door closed. Pull out the dust plug and plug in USB-C: red means charging, green means full. Put the plug back afterward.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="calibration">
+      <h2>180° spin-test calibration</h2>
+      <ol class="steps">
+        <li>
+          <h3>Set up</h3>
+          <p>Clear the firearm. Seat the sighter on a known-good muzzle or a straight steel rod in a V-block. Aim at a wall at least 3 m away (farther is more sensitive), and keep the seat stable.</p>
+        </li>
+        <li>
+          <h3>Mark</h3>
+          <p>Switch on and mark the dot. Turn the sighter 180° on the muzzle and mark the dot again.</p>
+        </li>
+        <li>
+          <h3>Correct half</h3>
+          <p>The true axis is halfway between the two marks. Click ring A and/or ring B to move the dot half the gap toward that midpoint.</p>
+        </li>
+        <li>
+          <h3>Repeat</h3>
+          <p>Keep going until the leftover shift after a 180° turn is less than one click. With the e = 0.8 mm default, that’s about 3.4 mm at 3 m (1.02 in at 25 yd). The 7 mm figure applied to e = 1.61 mm. Check the 90°/270° pair as well.</p>
+        </li>
+        <li>
+          <h3>Record</h3>
+          <p>Note the A/B click numbers on the ticks, and re-check after a drop.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="measure">
+      <h2>Measure before printing</h2>
+      <p class="prose">Every value below is a named parameter at the top of <a href="cad/boresighter.scad">boresighter.scad</a>. The defaults come from datasheets. Paste in your measurements, then re-run <code>render.sh</code> and <code>run_checks.sh</code> from <code>cad/</code>.</p>
+      <div class="table-wrap changes">
+        <table>
+          <thead>
+            <tr><th>Parameter</th><th>Default</th><th>What to measure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>laser_d</code>, <code>laser_len</code></td><td>6.0, 11 mm</td><td>Laser barrel OD and pressed length</td></tr>
+            <tr><td><code>cell_l</code>, <code>cell_w</code>, <code>cell_t</code></td><td>31, 11.5, 3.8 mm</td><td>Your 1570 cell, including the folded protection board</td></tr>
+            <tr><td><code>jst_len</code></td><td>9 mm</td><td>Room for the JST-PH plug and lead bend in front of the board</td></tr>
+            <tr><td><code>brd_l</code>, <code>brd_w</code>, <code>brd_h</code></td><td>24, 19, 7.2 mm</td><td>4410 board outline and tallest part</td></tr>
+            <tr><td><code>usb_cv</code></td><td>3.2 mm</td><td>USB-C centerline height above the board’s underside</td></tr>
+            <tr><td><code>brd_rear_l</code></td><td>4 mm</td><td>Rear stretch of the board where only the USB-C jack may stand tall</td></tr>
+            <tr><td><code>plug_w</code>, <code>plug_h</code></td><td>12.4, 7.0 mm</td><td>The overmold of the USB-C cable you will use</td></tr>
+            <tr><td><code>sw_l</code>, <code>sw_w</code>, <code>sw_h</code></td><td>8.7, 3.7, 3.6 mm</td><td>Switch body</td></tr>
+            <tr><td><code>act_w</code>, <code>act_len</code>, <code>sw_travel</code></td><td>2.0, 4.0, 2.0 mm</td><td>Switch actuator width, protrusion, and travel</td></tr>
+            <tr><td><code>mag_d</code>, <code>mag_t</code></td><td>25, 5 mm</td><td>Magnet</td></tr>
+            <tr><td><code>clr</code>, <code>rad_clr</code>, <code>detent_preload</code></td><td>0.3, 0.15, 0.3 mm</td><td>Tune these from the coupons on your printer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">With ±1.49° (±23 in at 25 yd) of steer, the sighter corrects small errors in its own seat and print. Finer clicks mean shallower notches: 0.26 mm on ring B. Click feel is what <a href="cad/stl/coupon_detent.stl" download>coupon_detent.stl</a> is for. Fit checks are written up in <a href="cad/CHECKS.md">CHECKS.md</a>.</p>
+    </section>
+
+    <section id="files">
+      <h2>Downloads</h2>
+      <div class="zip-card">
+        <div>
+          <h3>Whole package</h3>
+          <p>OpenSCAD sources, STLs, renders, checks, and the notes. 770 KB.</p>
+        </div>
+        <a class="btn primary" href="downloads/boresighter_cad_v2.zip" download>boresighter_cad_v2.zip</a>
+      </div>
+      <h3>STL files</h3>
+      <ul class="files">
+        <li>
+          <a href="cad/stl/body.stl" download>body.stl</a>
+          <span class="size">822 KB</span>
+          <p>Housing: magnet head, waist, ring socket, and power keel.</p>
+        </li>
+        <li>
+          <a href="cad/stl/cap.stl" download>cap.stl</a>
+          <span class="size">133 KB</span>
+          <p>Cone cap over the magnet. 12° cone for Ø12.7–31.75 mm muzzles.</p>
+        </li>
+        <li>
+          <a href="cad/stl/carrier.stl" download>carrier.stl</a>
+          <span class="size">919 KB</span>
+          <p>Laser carrier and Cardan flexure.</p>
+        </li>
+        <li>
+          <a href="cad/stl/ring_a.stl" download>ring_a.stl</a>
+          <span class="size">1.0 MB</span>
+          <p>Outer eccentric ring. Seat Ø28.4 mm, flange Ø36.4 mm, 72 detents.</p>
+        </li>
+        <li>
+          <a href="cad/stl/ring_b.stl" download>ring_b.stl</a>
+          <span class="size">844 KB</span>
+          <p>Inner eccentric ring. Seat Ø18.3 mm, flange Ø25.3 mm.</p>
+        </li>
+        <li>
+          <a href="cad/stl/door.stl" download>door.stl</a>
+          <span class="size">14 KB</span>
+          <p>Battery door. Front tongue and two rear snap arms.</p>
+        </li>
+        <li>
+          <a href="cad/stl/dust_plug.stl" download>dust_plug.stl</a>
+          <span class="size">147 KB</span>
+          <p>Friction-fit plug for the USB-C opening.</p>
+        </li>
+        <li>
+          <a href="cad/stl/coupon_detent.stl" download>coupon_detent.stl</a>
+          <span class="size">1.3 MB</span>
+          <p>72-notch coupon for click feel, retention, and slop.</p>
+        </li>
+        <li>
+          <a href="cad/stl/coupon_flexure.stl" download>coupon_flexure.stl</a>
+          <span class="size">363 KB</span>
+          <p>Flexure coupon. ±5° for about 200 cycles before you print the carrier.</p>
+        </li>
+      </ul>
+      <h3>Sources</h3>
+      <ul class="plain">
+        <li><a href="cad/boresighter.scad">boresighter.scad</a> — top level, including every size to measure</li>
+        <li><a href="cad/render.sh">render.sh</a> and <a href="cad/run_checks.sh">run_checks.sh</a></li>
+        <li><a href="cad/BOM.md">BOM.md</a>, <a href="cad/ASSEMBLY_AND_PRINT.md">ASSEMBLY_AND_PRINT.md</a>, <a href="cad/TRADEOFFS.md">TRADEOFFS.md</a>, <a href="cad/CHECKS.md">CHECKS.md</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p>CAD v2 of a magnetic laser bore sighter. Released under <a href="LICENSE">CC0 1.0</a>.</p>
+      <p>Source repository: <a href="https://github.com/proletriot/3DP-mag-boresight">github.com/proletriot/3DP-mag-boresight</a></p>
+    </div>
+  </footer>
+</body>
+</html>

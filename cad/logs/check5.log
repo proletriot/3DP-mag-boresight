@@ -1,0 +1,16 @@
+ECHO: "BS2_PARAMS body_len=68.3 keel_rear=72.7 head_d=40.35 width=40.35 height=48.9981 waist_d=18.619 L=61.5 e=1.61154 ringA_OD=32.2462 ringA_fl=40.2462 ringB_OD=20.3231 ringB_fl=27.3231 cap_t=3.06904 total_len=82.369 overall_len_incl_keel=82.369 click_B_mrad=2.28672 click_in_25yd=2.05805 click_mm_3m=6.86016 steer_mrad=52.4078 y_floor=-27.3231 y_usb=-24.1231 z_bay1=47 keel_hw=11.25"
+Geometries in cache: 110
+Geometry cache size in bytes: 611504
+CGAL Polyhedrons in cache: 36
+CGAL cache size in bytes: 14018000
+Total rendering time: 0:00:15.177
+   Top level object is a 3D object:
+   Simple:         no
+   Vertices:      213
+   Halfedges:     426
+   Edges:         213
+   Halffacets:      2
+   Facets:          1
+   Volumes:         1
+WARNING: Object may not be a valid 2-manifold and may need repair!
+EXPORT-WARNING: Exported object may not be a valid 2-manifold and may need repair
